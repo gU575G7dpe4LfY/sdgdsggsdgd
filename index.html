@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Présentation Matrix - Innovation technologique et design d'excellence" />
+    <meta name="keywords" content="matrix, technologie, innovation, futuriste, CAC40" />
+    <!-- Optimisations pour l'autoplay avec son -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Optimisations pour l'autoplay vidéo -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>matrixXX</title>
+    <style>
+      /* Preloader optimisé pour présentation professionnelle */
+      body {
+        background: #000;
+        margin: 0;
+        padding: 0;
+        font-display: swap;
+        /* Optimisations pour l'audio */
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      /* Préchargement des polices critiques */
+      @font-face {
+        font-family: 'Orbitron';
+        font-display: swap;
+      }
+      /* Optimisations pour l'autoplay vidéo */
+      video {
+        -webkit-playsinline: 1;
+        -moz-playsinline: 1;
+        -ms-playsinline: 1;
+        -o-playsinline: 1;
+        playsinline: 1;
+        object-fit: cover;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      
+      /* Optimisations pour les performances */
+      * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+      
+      /* Accélération GPU pour les animations */
+      .gpu-accelerated {
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        will-change: transform;
+      }
+    </style>
+  </head>
+  <body onclick="void(0)" ontouchstart="void(0)">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Script d'activation audio immédiat
+      (function() {
+        // Activation immédiate du contexte audio
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            const audioContext = new AudioContext();
+            if (audioContext.state === 'suspended') {
+              audioContext.resume();
+            }
+          }
+        } catch (e) {
+          console.log('Audio context setup:', e);
+        }
+        
+        // Force l'activation sur toute interaction
+        document.addEventListener('DOMContentLoaded', () => {
+          document.body.click();
+        });
+      })();
+      
+      // Préchargement des ressources critiques
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          // Enregistrement du service worker pour le cache (optionnel)
+        });
+      }
+    </script>
+  </body>
+</html>
